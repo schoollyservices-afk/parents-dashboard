@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Assignment": {
+      "title": "Assignment",
+      "description": "A homework assignment for a student",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the assignment" },
+        "subject": { "type": "string", "description": "The subject (e.g., Mathematics, Science)" },
+        "dueDate": { "type": "string", "format": "date-time", "description": "The due date in ISO format" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"], "description": "The priority level" },
+        "completed": { "type": "boolean", "description": "Whether the assignment is completed" },
+        "notes": { "type": "string", "description": "Optional notes for the assignment" },
+        "userId": { "type": "string", "description": "The UID of the student who owns this assignment" }
+      },
+      "required": ["title", "subject", "dueDate", "priority", "completed", "userId"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Academic grade for a subject",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "assessment": { "type": "string" },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "grade": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["subject", "assessment", "marksObtained", "maxMarks", "userId"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance record",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["Present", "Absent", "Late"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "status", "userId"]
+    }
+  },
+  "firestore": {
+    "assignments/{assignmentId}": {
+      "schema": "Assignment",
+      "description": "Collection of all assignments"
+    },
+    "grades/{gradeId}": {
+      "schema": "Grade",
+      "description": "Student grades"
+    },
+    "attendance/{recordId}": {
+      "schema": "Attendance",
+      "description": "Attendance history"
+    }
+  }
+}

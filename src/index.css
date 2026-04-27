@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vibrant-bg: #FFFAF2;
+  --color-vibrant-text: #2D3436;
+  --color-vibrant-yellow: #FFD93D;
+  --color-vibrant-pink: #FF6B6B;
+  --color-vibrant-blue: #6BCBFF;
+  --color-vibrant-green: #4D96FF;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-vibrant-bg text-vibrant-text antialiased font-sans;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap');
+
+.vibrant-card {
+  @apply rounded-[2rem] border-4 border-black shadow-[8px_8px_0px_#000] transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none;
+}
+
+.vibrant-btn {
+  @apply border-3 border-black shadow-[4px_4px_0px_#000] font-black uppercase tracking-tight transition-all active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+}
+
+.tag {
+  @apply text-[10px] font-black uppercase px-3 py-1 rounded-full border-2 border-black inline-block;
+}
+
+.neo-input {
+  @apply border-3 border-black bg-white rounded-2xl px-4 py-3 font-bold outline-none focus:bg-vibrant-yellow transition-colors;
+}
